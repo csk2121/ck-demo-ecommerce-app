@@ -1,0 +1,231 @@
+<app-navbar></app-navbar>
+
+<main class="home-page" data-testid="home-page">
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" aria-label="Hero banner">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content container page-enter">
+      <div class="hero-eyebrow">
+        <span class="badge" data-testid="hero-badge">Spring Collection 2025</span>
+      </div>
+      <h1 class="hero-headline" data-testid="hero-headline">
+        Dress with<br/><em>intention.</em>
+      </h1>
+      <p class="hero-sub" data-testid="hero-subtext">
+        Refined essentials crafted for those who value quality over quantity. 
+        Every piece tells a story.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary" (click)="goToProducts()" data-testid="hero-shop-btn">
+          Shop Collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+        <button class="btn-outline" (click)="goToProducts()" data-testid="hero-explore-btn">
+          Explore Lookbook
+        </button>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="hero-stats" data-testid="hero-stats">
+        <div class="stat">
+          <span class="stat-value">200+</span>
+          <span class="stat-label">Curated Pieces</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value">4.8★</span>
+          <span class="stat-label">Avg. Rating</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value">Free</span>
+          <span class="stat-label">Shipping Over $150</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating hero visual -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-card-stack">
+        <div class="hcard hcard-back">
+          <span class="hcard-emoji">👗</span>
+          <div class="hcard-info">
+            <div class="hcard-name">Satin Slip Dress</div>
+            <div class="hcard-price">$265</div>
+          </div>
+        </div>
+        <div class="hcard hcard-front">
+          <span class="hcard-emoji">🧥</span>
+          <div class="hcard-info">
+            <div class="hcard-name">Onyx Cashmere Coat</div>
+            <div class="hcard-price">$489</div>
+          </div>
+          <span class="hcard-badge">Sale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE BANNER ===== -->
+  <div class="marquee-banner" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Premium Cashmere</span><span class="sep">✦</span>
+      <span>Artisan Leather</span><span class="sep">✦</span>
+      <span>Pure Silk</span><span class="sep">✦</span>
+      <span>Free Returns</span><span class="sep">✦</span>
+      <span>Spring 2025</span><span class="sep">✦</span>
+      <span>Sustainable Fashion</span><span class="sep">✦</span>
+      <span>Premium Cashmere</span><span class="sep">✦</span>
+      <span>Artisan Leather</span><span class="sep">✦</span>
+      <span>Pure Silk</span><span class="sep">✦</span>
+      <span>Free Returns</span><span class="sep">✦</span>
+      <span>Spring 2025</span><span class="sep">✦</span>
+      <span>Sustainable Fashion</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories-section container" aria-label="Shop by category">
+    <div class="section-header">
+      <div class="section-eyebrow">Browse</div>
+      <h2 class="section-title" data-testid="categories-heading">Shop by Category</h2>
+    </div>
+    <div class="categories-grid" data-testid="categories-grid">
+      @for (cat of categories; track cat) {
+        <button
+          class="cat-card"
+          (click)="goToProducts()"
+          [attr.data-testid]="'category-' + cat.toLowerCase()"
+        >
+          <div class="cat-bg"></div>
+          <span class="cat-label">{{ cat }}</span>
+          <svg class="cat-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="featured-section container" aria-label="Featured products">
+    <div class="section-header">
+      <div class="section-eyebrow">Hand-picked</div>
+      <h2 class="section-title" data-testid="featured-heading">Featured Pieces</h2>
+      <button class="btn-ghost view-all-btn" (click)="goToProducts()" data-testid="view-all-btn">
+        View all
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="featured-grid" data-testid="featured-grid">
+      @for (product of featured; track product.id) {
+        <article
+          class="product-card"
+          [class]="product.colorClass"
+          [attr.data-testid]="'featured-product-' + product.id"
+        >
+          @if (product.badge) {
+            <span class="product-badge" [attr.data-testid]="'badge-' + product.id">{{ product.badge }}</span>
+          }
+          <div class="product-emoji" aria-hidden="true">{{ product.emoji }}</div>
+          <div class="product-body">
+            <div class="product-category text-muted">{{ product.category }}</div>
+            <h3 class="product-name" [attr.data-testid]="'product-name-' + product.id">{{ product.name }}</h3>
+            <div class="product-rating" [attr.data-testid]="'product-rating-' + product.id">
+              <span class="stars" [attr.aria-label]="'Rating: ' + product.rating + ' out of 5'">
+                @for (star of getStars(product.rating); track $index) {
+                  @if (star === 'full') {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#c9a84c" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  } @else {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  }
+                }
+              </span>
+              <span class="review-count">({{ product.reviews }})</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-group">
+                <span class="price" [attr.data-testid]="'product-price-' + product.id">${{ product.price }}</span>
+                @if (product.originalPrice) {
+                  <span class="price-original">${{ product.originalPrice }}</span>
+                }
+              </div>
+              <button
+                class="add-to-cart-btn"
+                (click)="addToCart(product)"
+                [disabled]="!product.inStock"
+                [attr.data-testid]="'add-to-cart-' + product.id"
+                [attr.aria-label]="'Add ' + product.name + ' to cart'"
+              >
+                @if (product.inStock) {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                } @else {
+                  Out of Stock
+                }
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <section class="promo-banner container" data-testid="promo-banner">
+    <div class="promo-inner">
+      <div class="promo-text">
+        <p class="promo-eyebrow">Limited Time</p>
+        <h2 class="promo-headline">Free shipping on orders over <em>$150</em></h2>
+        <p class="promo-sub">Use code <code>CKSPRING25</code> at checkout</p>
+      </div>
+      <button class="btn-primary" (click)="goToProducts()" data-testid="promo-shop-btn">
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="home-footer" data-testid="home-footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true">
+          <rect width="48" height="48" rx="4" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+          <path d="M10 24C10 17.373 15.373 12 22 12H26V15H22C17.029 15 13 19.029 13 24C13 28.971 17.029 33 22 33H26V36H22C15.373 36 10 30.627 10 24Z" fill="#c9a84c"/>
+          <path d="M29 12H32V22.5L39 12H42.5L35.2 23L42.8 36H39.2L33 25.5L32 26.8V36H29V12Z" fill="#c9a84c"/>
+        </svg>
+        <span>CK Shop</span>
+      </div>
+      <p class="footer-copy">© {{ currentYear }} CK Shop. Angular Demo App for QA Automation Testing.</p>
+      <div class="footer-links">
+        <button class="btn-ghost" (click)="goToProducts()" data-testid="footer-collection-link">Collection</button>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Toast Notification -->
+@if (showToast()) {
+  <div class="toast success" role="status" data-testid="cart-toast">
+    <svg class="toast-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    {{ toastMessage() }}
+  </div>
+}
