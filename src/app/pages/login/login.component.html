@@ -1,12 +1,12 @@
-<div class="login-page">
+<div class="login-page" data-testid="login-page">
 
   <!-- Left Panel — Brand -->
-  <aside class="brand-panel" aria-hidden="true">
+  <aside class="brand-panel" aria-hidden="true" data-testid="brand-panel">
     <div class="brand-bg"></div>
     <div class="brand-content">
 
       <!-- Logo Mark -->
-      <div class="brand-logo">
+      <div class="brand-logo" data-testid="brand-logo">
         <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="72" height="72" rx="6" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
           <path d="M14 36C14 24.954 22.954 16 34 16H40V20H34C25.163 20 18 27.163 18 36C18 44.837 25.163 52 34 52H40V56H34C22.954 56 14 47.046 14 36Z" fill="#c9a84c"/>
@@ -14,22 +14,22 @@
         </svg>
       </div>
 
-      <div class="brand-tagline">
+      <div class="brand-tagline" data-testid="brand-tagline">
         <div class="gold-divider"></div>
-        <p class="tagline-label">Premium Collection</p>
-        <h1 class="tagline-headline">Style<br/><em>Defined.</em></h1>
-        <p class="tagline-sub">Curated pieces for the discerning wardrobe.</p>
+        <p class="tagline-label" data-testid="tagline-label">Premium Collection</p>
+        <h1 class="tagline-headline" data-testid="tagline-headline">Style<br/><em>Defined.</em></h1>
+        <p class="tagline-sub" data-testid="tagline-sub">Curated pieces for the discerning wardrobe.</p>
       </div>
 
       <!-- Floating accent cards -->
-      <div class="accent-card accent-card-1">
+      <div class="accent-card accent-card-1" data-testid="accent-card-arrivals">
         <span class="accent-emoji">🧥</span>
         <div>
           <div class="accent-title">New Arrivals</div>
           <div class="accent-value">Spring '25</div>
         </div>
       </div>
-      <div class="accent-card accent-card-2">
+      <div class="accent-card accent-card-2" data-testid="accent-card-rating">
         <span class="accent-emoji">⭐</span>
         <div>
           <div class="accent-title">Avg. Rating</div>
@@ -40,23 +40,23 @@
   </aside>
 
   <!-- Right Panel — Login Form -->
-  <main class="form-panel">
-    <div class="form-container page-enter">
+  <main class="form-panel" data-testid="form-panel">
+    <div class="form-container page-enter" data-testid="form-container">
 
       <!-- Mobile Logo -->
-      <div class="mobile-logo" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+      <div class="mobile-logo" data-testid="mobile-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-hidden="true">
           <rect width="48" height="48" rx="4" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
           <path d="M10 24C10 17.373 15.373 12 22 12H26V15H22C17.029 15 13 19.029 13 24C13 28.971 17.029 33 22 33H26V36H22C15.373 36 10 30.627 10 24Z" fill="#c9a84c"/>
           <path d="M29 12H32V22.5L39 12H42.5L35.2 23L42.8 36H39.2L33 25.5L32 26.8V36H29V12Z" fill="#c9a84c"/>
         </svg>
-        <span>CK Shop</span>
+        <span data-testid="mobile-logo-text">CK ATELIER</span>
       </div>
 
       <!-- Heading -->
-      <div class="form-header">
-        <h2 class="form-title">Welcome back</h2>
-        <p class="form-subtitle">Sign in to explore the collection</p>
+      <div class="form-header" data-testid="form-header">
+        <h2 class="form-title" data-testid="form-title">Welcome back</h2>
+        <p class="form-subtitle" data-testid="form-subtitle">Sign in to explore the collection</p>
       </div>
 
       <!-- Error Alert -->
@@ -75,9 +75,9 @@
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate data-testid="login-form">
 
         <!-- Username -->
-        <div class="field-group" [class.field-error]="username.invalid && username.touched">
-          <label for="username" class="field-label">Username</label>
-          <div class="field-wrap">
+        <div class="field-group" [class.field-error]="username.invalid && username.touched" data-testid="username-field-group">
+          <label for="username" class="field-label" data-testid="username-label">Username</label>
+          <div class="field-wrap" data-testid="username-field-wrap">
             <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
               <circle cx="12" cy="7" r="4"/>
@@ -104,9 +104,9 @@
         </div>
 
         <!-- Password -->
-        <div class="field-group" [class.field-error]="password.invalid && password.touched">
-          <label for="password" class="field-label">Password</label>
-          <div class="field-wrap">
+        <div class="field-group" [class.field-error]="password.invalid && password.touched" data-testid="password-field-group">
+          <label for="password" class="field-label" data-testid="password-label">Password</label>
+          <div class="field-wrap" data-testid="password-field-wrap">
             <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0110 0v4"/>
@@ -160,10 +160,10 @@
           aria-live="polite"
         >
           @if (isLoading()) {
-            <span class="spinner" aria-hidden="true"></span>
-            Signing in…
+            <span class="spinner" data-testid="login-spinner" aria-hidden="true"></span>
+            <span data-testid="login-loading-text">Signing in…</span>
           } @else {
-            Sign In
+            <span data-testid="login-btn-text">Sign In</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
@@ -175,14 +175,14 @@
 
       <!-- Hint -->
       <div class="credentials-hint" data-testid="credentials-hint">
-        <span class="hint-label">Test Credentials</span>
+        <span class="hint-label" data-testid="hint-label">Test Credentials</span>
         <code data-testid="hint-username">testUser</code>
-        <span class="hint-sep">/</span>
+        <span class="hint-sep" data-testid="hint-separator">/</span>
         <code data-testid="hint-password">testPwd</code>
       </div>
 
-      <p class="form-footer">
-        © {{ currentYear }} CK Shop. Built for QA testing.
+      <p class="form-footer" data-testid="login-footer">
+        © {{ currentYear }} CK ATELIER. Built for QA testing.
       </p>
 
     </div>

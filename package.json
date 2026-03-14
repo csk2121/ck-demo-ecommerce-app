@@ -1,7 +1,7 @@
 {
   "name": "ck-shop",
   "version": "1.0.0",
-  "description": "CK Shop - Angular E-Commerce Demo for Automation Testing",
+  "description": "CK ATELIER - Angular E-Commerce Demo for Automation Testing",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
