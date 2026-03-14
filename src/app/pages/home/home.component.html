@@ -3,11 +3,11 @@
 <main class="home-page" data-testid="home-page">
 
   <!-- ===== HERO SECTION ===== -->
-  <section class="hero" aria-label="Hero banner">
+  <section class="hero" aria-label="Hero banner" data-testid="hero-section">
     <div class="hero-bg"></div>
     <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-    <div class="hero-content container page-enter">
+    <div class="hero-content container page-enter" data-testid="hero-content">
       <div class="hero-eyebrow">
         <span class="badge" data-testid="hero-badge">Spring Collection 2025</span>
       </div>
@@ -93,7 +93,7 @@
   </div>
 
   <!-- ===== CATEGORIES ===== -->
-  <section class="categories-section container" aria-label="Shop by category">
+  <section class="categories-section container" aria-label="Shop by category" data-testid="categories-section">
     <div class="section-header">
       <div class="section-eyebrow">Browse</div>
       <h2 class="section-title" data-testid="categories-heading">Shop by Category</h2>
@@ -117,7 +117,7 @@
   </section>
 
   <!-- ===== FEATURED PRODUCTS ===== -->
-  <section class="featured-section container" aria-label="Featured products">
+  <section class="featured-section container" aria-label="Featured products" data-testid="featured-section">
     <div class="section-header">
       <div class="section-eyebrow">Hand-picked</div>
       <h2 class="section-title" data-testid="featured-heading">Featured Pieces</h2>
@@ -142,7 +142,7 @@
           }
           <div class="product-emoji" aria-hidden="true">{{ product.emoji }}</div>
           <div class="product-body">
-            <div class="product-category text-muted">{{ product.category }}</div>
+            <div class="product-category text-muted" [attr.data-testid]="'product-category-' + product.id">{{ product.category }}</div>
             <h3 class="product-name" [attr.data-testid]="'product-name-' + product.id">{{ product.name }}</h3>
             <div class="product-rating" [attr.data-testid]="'product-rating-' + product.id">
               <span class="stars" [attr.aria-label]="'Rating: ' + product.rating + ' out of 5'">
@@ -154,13 +154,13 @@
                   }
                 }
               </span>
-              <span class="review-count">({{ product.reviews }})</span>
+              <span class="review-count" [attr.data-testid]="'review-count-' + product.id">({{ product.reviews }})</span>
             </div>
             <div class="product-footer">
-              <div class="price-group">
+              <div class="price-group" [attr.data-testid]="'price-group-' + product.id">
                 <span class="price" [attr.data-testid]="'product-price-' + product.id">${{ product.price }}</span>
                 @if (product.originalPrice) {
-                  <span class="price-original">${{ product.originalPrice }}</span>
+                  <span class="price-original" [attr.data-testid]="'product-original-price-' + product.id">${{ product.originalPrice }}</span>
                 }
               </div>
               <button
@@ -188,11 +188,11 @@
 
   <!-- ===== PROMO BANNER ===== -->
   <section class="promo-banner container" data-testid="promo-banner">
-    <div class="promo-inner">
-      <div class="promo-text">
-        <p class="promo-eyebrow">Limited Time</p>
-        <h2 class="promo-headline">Free shipping on orders over <em>$150</em></h2>
-        <p class="promo-sub">Use code <code>CKSPRING25</code> at checkout</p>
+    <div class="promo-inner" data-testid="promo-inner">
+      <div class="promo-text" data-testid="promo-text">
+        <p class="promo-eyebrow" data-testid="promo-eyebrow">Limited Time</p>
+        <h2 class="promo-headline" data-testid="promo-headline">Free shipping on orders over <em>$150</em></h2>
+        <p class="promo-sub" data-testid="promo-sub">Use code <code data-testid="promo-code">CKSPRING25</code> at checkout</p>
       </div>
       <button class="btn-primary" (click)="goToProducts()" data-testid="promo-shop-btn">
         Shop Now
@@ -203,15 +203,15 @@
   <!-- ===== FOOTER ===== -->
   <footer class="home-footer" data-testid="home-footer">
     <div class="footer-inner container">
-      <div class="footer-brand">
+      <div class="footer-brand" data-testid="footer-brand">
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" aria-hidden="true">
           <rect width="48" height="48" rx="4" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
           <path d="M10 24C10 17.373 15.373 12 22 12H26V15H22C17.029 15 13 19.029 13 24C13 28.971 17.029 33 22 33H26V36H22C15.373 36 10 30.627 10 24Z" fill="#c9a84c"/>
           <path d="M29 12H32V22.5L39 12H42.5L35.2 23L42.8 36H39.2L33 25.5L32 26.8V36H29V12Z" fill="#c9a84c"/>
         </svg>
-        <span>CK Shop</span>
+        <span data-testid="footer-brand-name">CK ATELIER</span>
       </div>
-      <p class="footer-copy">© {{ currentYear }} CK Shop. Angular Demo App for QA Automation Testing.</p>
+      <p class="footer-copy" data-testid="footer-copy">© {{ currentYear }} CK ATELIER. Angular Demo App for QA Automation Testing.</p>
       <div class="footer-links">
         <button class="btn-ghost" (click)="goToProducts()" data-testid="footer-collection-link">Collection</button>
       </div>

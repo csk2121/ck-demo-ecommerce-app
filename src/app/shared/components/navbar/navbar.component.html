@@ -1,8 +1,8 @@
-<nav class="navbar" role="navigation" aria-label="Main navigation">
-  <div class="nav-inner">
+<nav class="navbar" role="navigation" aria-label="Main navigation" data-testid="navbar">
+  <div class="nav-inner" data-testid="nav-inner">
 
     <!-- Logo -->
-    <a routerLink="/home" class="nav-logo" aria-label="CK Shop Home" data-testid="nav-logo">
+    <a routerLink="/home" class="nav-logo" aria-label="CK ATELIER Home" data-testid="nav-logo">
       <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="48" height="48" rx="4" fill="#c9a84c" fill-opacity="0.1"/>
         <rect width="48" height="48" rx="4" stroke="#c9a84c" stroke-opacity="0.4" stroke-width="1"/>
@@ -11,11 +11,11 @@
         <!-- K letter -->
         <path d="M29 12H32V22.5L39 12H42.5L35.2 23L42.8 36H39.2L33 25.5L32 26.8V36H29V12Z" fill="#c9a84c"/>
       </svg>
-      <span class="logo-text">CK Shop</span>
+      <span class="logo-text" data-testid="nav-logo-text">CK ATELIER</span>
     </a>
 
     <!-- Desktop Nav Links -->
-    <ul class="nav-links" role="list">
+    <ul class="nav-links" role="list" data-testid="nav-links">
       <li>
         <a routerLink="/home" routerLinkActive="active" data-testid="nav-home">
           Home
@@ -29,7 +29,7 @@
     </ul>
 
     <!-- Nav Actions -->
-    <div class="nav-actions">
+    <div class="nav-actions" data-testid="nav-actions">
       <!-- Cart Icon -->
       <button class="icon-btn cart-btn" routerLink="/products" aria-label="Shopping cart" data-testid="cart-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -43,7 +43,7 @@
       </button>
 
       <!-- User & Logout -->
-      <div class="user-menu">
+      <div class="user-menu" data-testid="user-menu">
         <span class="user-name" data-testid="user-display">{{ auth.currentUser()?.displayName }}</span>
         <button class="btn-ghost logout-btn" (click)="logout()" data-testid="logout-btn" aria-label="Sign out">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

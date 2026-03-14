@@ -3,23 +3,23 @@
 <div class="products-page" data-testid="products-page">
 
   <!-- ===== PAGE HEADER ===== -->
-  <header class="page-header">
-    <div class="page-header-inner container page-enter">
-      <div>
+  <header class="page-header" data-testid="products-header">
+    <div class="page-header-inner container page-enter" data-testid="products-header-inner">
+      <div data-testid="products-title-group">
         <p class="page-eyebrow" data-testid="products-eyebrow">The Collection</p>
         <h1 class="page-title" data-testid="products-heading">All Products</h1>
       </div>
-      <p class="page-desc">{{ filteredProducts().length }} pieces available</p>
+      <p class="page-desc" data-testid="products-count">{{ filteredProducts().length }} pieces available</p>
     </div>
   </header>
 
-  <div class="products-layout container">
+  <div class="products-layout container" data-testid="products-layout">
 
     <!-- ===== TOOLBAR ===== -->
     <div class="toolbar" data-testid="products-toolbar">
 
       <!-- Search -->
-      <div class="search-wrap">
+      <div class="search-wrap" data-testid="search-wrap">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/>
           <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -44,8 +44,8 @@
       </div>
 
       <!-- Sort -->
-      <div class="sort-wrap">
-        <label class="sort-label" for="sort-select">Sort:</label>
+      <div class="sort-wrap" data-testid="sort-wrap">
+        <label class="sort-label" for="sort-select" data-testid="sort-label">Sort:</label>
         <select
           id="sort-select"
           class="sort-select"
@@ -53,10 +53,10 @@
           (change)="sortBy.set($any($event.target).value)"
           data-testid="sort-select"
         >
-          <option value="featured">Featured</option>
-          <option value="price-asc">Price: Low → High</option>
-          <option value="price-desc">Price: High → Low</option>
-          <option value="rating">Highest Rated</option>
+          <option value="featured" data-testid="sort-option-featured">Featured</option>
+          <option value="price-asc" data-testid="sort-option-price-asc">Price: Low → High</option>
+          <option value="price-desc" data-testid="sort-option-price-desc">Price: High → Low</option>
+          <option value="rating" data-testid="sort-option-rating">Highest Rated</option>
         </select>
       </div>
 
@@ -94,16 +94,16 @@
       }
     </div>
 
-    <div class="content-row">
+    <div class="content-row" data-testid="content-row">
 
       <!-- ===== PRODUCT GRID ===== -->
-      <section class="products-grid-section" aria-label="Product listing">
+      <section class="products-grid-section" aria-label="Product listing" data-testid="products-grid-section">
 
         @if (filteredProducts().length === 0) {
           <div class="empty-state" data-testid="empty-state">
             <div class="empty-emoji" aria-hidden="true">🔍</div>
-            <h3 class="empty-title">No products found</h3>
-            <p class="empty-sub">Try adjusting your search or filters.</p>
+            <h3 class="empty-title" data-testid="empty-title">No products found</h3>
+            <p class="empty-sub" data-testid="empty-subtitle">Try adjusting your search or filters.</p>
             <button class="btn-outline" (click)="searchQuery.set(''); selectedCat.set('All')" data-testid="clear-filters-btn">
               Clear Filters
             </button>
@@ -121,12 +121,12 @@
                   <span class="pcard-badge" [attr.data-testid]="'product-badge-' + product.id">{{ product.badge }}</span>
                 }
                 @if (!product.inStock) {
-                  <span class="pcard-oos" data-testid="out-of-stock-label">Sold Out</span>
+                  <span class="pcard-oos" [attr.data-testid]="'out-of-stock-' + product.id">Sold Out</span>
                 }
 
                 <div class="pcard-emoji" aria-hidden="true">{{ product.emoji }}</div>
 
-                <div class="pcard-body">
+                <div class="pcard-body" [attr.data-testid]="'product-body-' + product.id">
                   <div class="pcard-cat text-muted" [attr.data-testid]="'product-category-' + product.id">{{ product.category }}</div>
                   <h3 class="pcard-name" [attr.data-testid]="'product-name-' + product.id">{{ product.name }}</h3>
                   <p class="pcard-desc" [attr.data-testid]="'product-desc-' + product.id">{{ product.description }}</p>
@@ -139,14 +139,14 @@
                         </svg>
                       }
                     </span>
-                    <span class="pcard-review-count">{{ product.rating }} ({{ product.reviews }})</span>
+                    <span class="pcard-review-count" [attr.data-testid]="'product-review-count-' + product.id">{{ product.rating }} ({{ product.reviews }})</span>
                   </div>
 
-                  <div class="pcard-footer">
-                    <div class="price-group">
+                  <div class="pcard-footer" [attr.data-testid]="'product-footer-' + product.id">
+                    <div class="price-group" [attr.data-testid]="'price-group-' + product.id">
                       <span class="pcard-price" [attr.data-testid]="'product-price-' + product.id">${{ product.price }}</span>
                       @if (product.originalPrice) {
-                        <span class="pcard-price-orig">${{ product.originalPrice }}</span>
+                        <span class="pcard-price-orig" [attr.data-testid]="'product-original-price-' + product.id">${{ product.originalPrice }}</span>
                         <span class="pcard-saving text-gold" [attr.data-testid]="'product-saving-' + product.id">
                           Save ${{ product.originalPrice - product.price }}
                         </span>
@@ -255,7 +255,7 @@
                 <span class="cart-total-label">Total</span>
                 <span class="cart-total-value" data-testid="cart-total">${{ cartTotal.toFixed(2) }}</span>
               </div>
-              <button class="btn-primary checkout-btn" data-testid="checkout-btn">
+              <button class="btn-primary checkout-btn" routerLink="/checkout" data-testid="checkout-btn">
                 Proceed to Checkout
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"/>
@@ -277,7 +277,7 @@
   <!-- Footer -->
   <footer class="products-footer" data-testid="products-footer">
     <div class="container">
-      <p>© {{ currentYear }} CK Shop — Angular Demo App for QA Automation Testing</p>
+      <p>© {{ currentYear }} CK ATELIER — Angular Demo App for QA Automation Testing</p>
     </div>
   </footer>
 

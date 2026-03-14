@@ -1,4 +1,4 @@
-# CK Shop — Angular E-Commerce Demo
+# CK ATELIER — Angular E-Commerce Demo
 
 A polished dark-luxury e-commerce UI built with Angular 17, designed for QA automation testing practice.
 
